@@ -286,6 +286,19 @@
           <div id="oddDrumsContainer" class="space-y-2"></div>
         </div>
 
+        <!-- กล่องสรุปจำนวนถังและน้ำหนักรวมของ Lot แบบเรียลไทม์ -->
+        <div id="lotLiveSummary" class="bg-slate-900 text-white rounded-xl p-4 flex flex-wrap items-center justify-between gap-4 shadow-sm">
+          <div>
+            <div class="text-xs text-slate-300">สรุปจำนวนถังใน Lot นี้</div>
+            <div id="summaryTotalDrums" class="text-lg font-bold mt-0.5">0 ถัง</div>
+            <div id="summaryDrumBreakdown" class="text-xs text-slate-300 mt-0.5">ถังมาตรฐาน 0 ถัง • ถังเศษ 0 ถัง</div>
+          </div>
+          <div class="text-left sm:text-right">
+            <div class="text-xs text-indigo-300">น้ำหนักรวมทั้งหมดของ Lot นี้</div>
+            <div id="summaryTotalWeight" class="text-2xl font-bold text-emerald-400 mt-0.5">0 kg</div>
+          </div>
+        </div>
+
         <div>
           <label class="block text-xs font-semibold text-slate-600 mb-1">หมายเหตุ</label>
           <input id="lotNote" type="text" placeholder="เช่น ตรวจสภาพถังครบถ้วน / ใบรับเข้า..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
@@ -818,10 +831,75 @@
       row.innerHTML = `
         <input type="number" min="1" placeholder="เลขถังเศษ" value="${noVal}" class="odd-no w-28 px-3 py-1.5 text-sm border border-amber-300 rounded-lg bg-white" />
         <input type="number" step="0.01" min="0.01" placeholder="น้ำหนัก (kg)" value="${weightVal}" class="odd-weight flex-1 px-3 py-1.5 text-sm border border-amber-300 rounded-lg bg-white" />
-        <button type="button" onclick="this.parentElement.remove()" class="px-2.5 py-1.5 text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 rounded-lg cursor-pointer">ลบ</button>
+        <button type="button" onclick="removeOddRow(this)" class="px-2.5 py-1.5 text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 rounded-lg cursor-pointer">ลบ</button>
       `;
+      row.querySelectorAll("input").forEach((inp) => {
+        inp.addEventListener("input", updateLotLiveSummary);
+      });
       container.appendChild(row);
+      updateLotLiveSummary();
     }
+
+    window.removeOddRow = function (btn) {
+      if (btn && btn.parentElement) {
+        btn.parentElement.remove();
+        updateLotLiveSummary();
+      }
+    };
+
+    function updateLotLiveSummary() {
+      const startEl = document.getElementById("drumStart");
+      const endEl = document.getElementById("drumEnd");
+      const stdEl = document.getElementById("stdWeight");
+      const totalDrumsEl = document.getElementById("summaryTotalDrums");
+      const breakdownEl = document.getElementById("summaryDrumBreakdown");
+      const totalWeightEl = document.getElementById("summaryTotalWeight");
+      if (!startEl || !endEl || !stdEl || !totalDrumsEl || !breakdownEl || !totalWeightEl) return;
+
+      const startNo = parseInt(startEl.value, 10);
+      const endNo = parseInt(endEl.value, 10);
+      const stdWeight = parseFloat(stdEl.value);
+      const validStdW = !isNaN(stdWeight) && stdWeight > 0 ? stdWeight : 0;
+
+      const oddMap = new Map();
+      document.querySelectorAll("#oddDrumsContainer .odd-row").forEach((row) => {
+        const no = parseInt(row.querySelector(".odd-no")?.value, 10);
+        const w = parseFloat(row.querySelector(".odd-weight")?.value);
+        if (!isNaN(no) && no > 0 && !isNaN(w) && w > 0) {
+          oddMap.set(no, w);
+        }
+      });
+
+      if (isNaN(startNo) || isNaN(endNo) || endNo < startNo || startNo < 1) {
+        totalDrumsEl.textContent = "0 ถัง";
+        breakdownEl.textContent = `ถังมาตรฐาน 0 ถัง • ถังเศษ ${oddMap.size} ถัง`;
+        totalWeightEl.textContent = "0 kg";
+        return;
+      }
+
+      const totalDrums = endNo - startNo + 1;
+      let oddInRangeCount = 0;
+      let totalWeight = 0;
+
+      for (let n = startNo; n <= endNo; n++) {
+        if (oddMap.has(n)) {
+          oddInRangeCount += 1;
+          totalWeight += oddMap.get(n);
+        } else {
+          totalWeight += validStdW;
+        }
+      }
+
+      const stdDrumsCount = Math.max(0, totalDrums - oddInRangeCount);
+      totalDrumsEl.textContent = `${totalDrums.toLocaleString("th-TH")} ถัง`;
+      breakdownEl.textContent = `ถังมาตรฐาน ${stdDrumsCount} ถัง • ถังเศษ ${oddInRangeCount} ถัง`;
+      totalWeightEl.textContent = `${totalWeight.toLocaleString("th-TH", { maximumFractionDigits: 2 })} kg`;
+    }
+
+    ["drumStart", "drumEnd", "stdWeight"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("input", updateLotLiveSummary);
+    });
 
     document.getElementById("btnAddOddRow").addEventListener("click", () => addOddDrumRow());
 
@@ -832,6 +910,7 @@
       document.getElementById("stdWeight").value = 20;
       document.getElementById("oddDrumsContainer").innerHTML = "";
       addOddDrumRow();
+      updateLotLiveSummary();
       openModal("addLotModal");
     });
 
