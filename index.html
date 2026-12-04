@@ -249,11 +249,11 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">Grade / Product *</label>
-            <input id="lotGrade" type="text" required placeholder="เช่น Ta2O5, Nb2O5, K2" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
+            <input id="lotGrade" type="text" required placeholder="เช่น TTS-SPTHG, TTS-50KMK" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">Lot No. *</label>
-            <input id="lotNumber" type="text" required placeholder="เช่น LOT-2026-1201" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
+            <input id="lotNumber" type="text" required placeholder="เช่น 356, 357, 358" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
           </div>
         </div>
 
@@ -917,13 +917,19 @@
     document.getElementById("addLotForm").addEventListener("submit", function (e) {
       e.preventDefault();
       const grade = document.getElementById("lotGrade").value.trim();
-      const lotNo = document.getElementById("lotNumber").value.trim();
+      const rawLotNumbers = document.getElementById("lotNumber").value.trim();
+      const lotNumbers = [...new Set(
+        rawLotNumbers
+          .split(",")
+          .map((item) => item.trim())
+          .filter(Boolean)
+      )];
       const startNo = parseInt(document.getElementById("drumStart").value, 10);
       const endNo = parseInt(document.getElementById("drumEnd").value, 10);
       const stdWeight = parseFloat(document.getElementById("stdWeight").value);
       const note = document.getElementById("lotNote").value.trim();
 
-      if (!grade || !lotNo || isNaN(startNo) || isNaN(endNo) || endNo < startNo || isNaN(stdWeight) || stdWeight <= 0) {
+      if (!grade || lotNumbers.length === 0 || isNaN(startNo) || isNaN(endNo) || endNo < startNo || isNaN(stdWeight) || stdWeight <= 0) {
         showToast("กรุณากรอกข้อมูล Lot และช่วงเลขถังให้ถูกต้อง", "error");
         return;
       }
@@ -937,45 +943,52 @@
         }
       });
 
-      const drums = [];
+      const baseDrums = [];
       for (let n = startNo; n <= endNo; n++) {
         if (oddMap.has(n)) {
-          drums.push({ no: n, weight: oddMap.get(n), isOdd: true, status: "IN_STOCK" });
+          baseDrums.push({ no: n, weight: oddMap.get(n), isOdd: true, status: "IN_STOCK" });
         } else {
-          drums.push({ no: n, weight: stdWeight, isOdd: false, status: "IN_STOCK" });
+          baseDrums.push({ no: n, weight: stdWeight, isOdd: false, status: "IN_STOCK" });
         }
       }
 
-      const totalWeight = drums.reduce((s, d) => s + (Number(d.weight) || 0), 0);
+      const totalWeight = baseDrums.reduce((s, d) => s + (Number(d.weight) || 0), 0);
+      const drumsText = formatRanges(baseDrums.map((d) => d.no));
       const now = new Date();
       const monthKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+      const baseTime = Date.now();
 
-      const newLot = {
-        id: "lot_" + Date.now(),
-        grade,
-        lotNo,
-        note,
-        createdAt: Date.now(),
-        drums
-      };
+      lotNumbers.forEach((lotNo, idx) => {
+        const clonedDrums = baseDrums.map((d) => ({ ...d }));
+        state.lots.push({
+          id: `lot_${baseTime}_${idx}`,
+          grade,
+          lotNo,
+          note,
+          createdAt: baseTime + idx,
+          drums: clonedDrums
+        });
 
-      state.lots.push(newLot);
-      state.history.push({
-        id: "hist_" + Date.now(),
-        type: "IN",
-        monthKey,
-        dateText: now.toLocaleString("th-TH"),
-        grade,
-        lotNo,
-        drumsText: formatRanges(drums.map((d) => d.no)),
-        drumCount: drums.length,
-        weight: totalWeight,
-        refNote: note || "รับเข้า Lot ใหม่"
+        state.history.push({
+          id: `hist_${baseTime}_${idx}`,
+          type: "IN",
+          monthKey,
+          dateText: now.toLocaleString("th-TH"),
+          grade,
+          lotNo,
+          drumsText,
+          drumCount: clonedDrums.length,
+          weight: totalWeight,
+          refNote: note || "รับเข้า Lot ใหม่"
+        });
       });
 
       saveStateToCloud().then(() => {
         closeModal("addLotModal");
-        showToast(`รับเข้า Lot ${lotNo} (${drums.length} ถัง) เรียบร้อย`, "success");
+        const summaryLabel = lotNumbers.length > 1
+          ? `รับเข้า ${lotNumbers.length} Lot (${lotNumbers.join(", ")}) เรียบร้อย`
+          : `รับเข้า Lot ${lotNumbers[0]} (${baseDrums.length} ถัง) เรียบร้อย`;
+        showToast(summaryLabel, "success");
       });
     });
 
