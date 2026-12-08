@@ -6,9 +6,9 @@
   <title>WH Stock Management</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- SheetJS for 3-sheet Excel (.xlsx) export -->
+  <!-- SheetJS สำหรับ Export ไฟล์ Excel (.xlsx) แยก 3 ชีต -->
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
-  <!-- Google Font: Sarabun -->
+  <!-- ฟอนต์ภาษาไทย Sarabun -->
   <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     body {
@@ -16,20 +16,20 @@
       background-color: #f3f4f6;
     }
     .modal-backdrop {
-      background-color: rgba(15, 23, 42, 0.55);
+      background-color: rgba(15, 23, 42, 0.58);
     }
   </style>
 </head>
 <body class="text-slate-800 min-h-screen flex flex-col">
 
-  <!-- Toast Alert Container -->
-  <div id="toastArea" class="fixed top-4 right-4 z-[70] flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+  <!-- พื้นที่แสดง Toast แจ้งเตือนมุมขวาบน -->
+  <div id="toastArea" class="fixed top-4 right-4 z-[80] flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
 
-  <!-- Top Navigation Header -->
+  <!-- แถบหัวข้อด้านบน (Header) -->
   <header class="bg-slate-900 text-white shadow">
     <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-lg bg-indigo-500 flex items-center justify-center font-bold text-lg shadow">
+        <div class="w-10 h-10 rounded-xl bg-indigo-500 flex items-center justify-center font-bold text-lg shadow">
           WH
         </div>
         <div>
@@ -45,20 +45,20 @@
       </div>
 
       <div class="flex items-center gap-2.5">
-        <button id="btnOpenExportModal" type="button" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold px-4 py-2 rounded-lg shadow transition cursor-pointer">
+        <button id="btnOpenExportModal" type="button" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold px-4 py-2 rounded-xl shadow transition cursor-pointer">
           <span>Export Report</span>
         </button>
-        <button id="btnOpenAddLot" type="button" class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold px-4 py-2 rounded-lg shadow transition cursor-pointer">
+        <button id="btnOpenAddLot" type="button" class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold px-4 py-2 rounded-xl shadow transition cursor-pointer">
           <span>+ รับเข้า Lot ใหม่</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Main Workspace -->
+  <!-- พื้นที่ทำงานหลัก -->
   <main class="max-w-7xl w-full mx-auto px-4 py-6 flex-1 space-y-6">
 
-    <!-- Summary Cards -->
+    <!-- การ์ดสรุปภาพรวม 4 รายการ -->
     <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 flex items-center justify-between">
         <div>
@@ -97,7 +97,7 @@
       </div>
     </section>
 
-    <!-- Inventory & History Tabs -->
+    <!-- แท็บสลับดูสต๊อกคงเหลือ และ ประวัติเคลื่อนไหว -->
     <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
       <div class="border-b border-slate-200 px-4 pt-3 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-2">
@@ -110,14 +110,14 @@
         </div>
       </div>
 
-      <!-- Inventory Tab View -->
+      <!-- แท็บ 1: สต๊อกคงเหลือ -->
       <div id="viewInventory" class="p-4 space-y-4">
         <div class="flex flex-wrap items-center gap-3">
-          <input id="searchInput" type="text" placeholder="ค้นหา Grade, Lot, เลขถัง..." class="w-full sm:w-64 px-3.5 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          <select id="gradeFilter" class="px-3.5 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <input id="searchInput" type="text" placeholder="ค้นหา Grade, Lot, เลขถัง..." class="w-full sm:w-64 px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <select id="gradeFilter" class="px-3.5 py-2 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
             <option value="ALL">ทุกเกรด (All Grades)</option>
           </select>
-          <select id="stockStatusFilter" class="px-3.5 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <select id="stockStatusFilter" class="px-3.5 py-2 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
             <option value="WITH_STOCK">เฉพาะที่มีสต๊อก</option>
             <option value="ALL">แสดงทั้งหมด (รวมที่หมดแล้ว)</option>
           </select>
@@ -145,7 +145,7 @@
         </div>
       </div>
 
-      <!-- History Tab View -->
+      <!-- แท็บ 2: ประวัติเคลื่อนไหว -->
       <div id="viewHistory" class="p-4 hidden">
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
@@ -171,7 +171,7 @@
     </section>
   </main>
 
-  <!-- Footer Legend -->
+  <!-- แถบด้านล่าง (Footer) -->
   <footer class="bg-white border-t border-slate-200 py-3 px-4 text-xs text-slate-500">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
       <div>Firebase Realtime Database (wh-stock-db)</div>
@@ -184,7 +184,9 @@
     </div>
   </footer>
 
-  <!-- Modal 1: Export Report (.xlsx) -->
+  <!-- =====================================================================
+       MODAL 1: EXPORT REPORT ประจำเดือน (.xlsx 3 ชีต)
+  ====================================================================== -->
   <div id="exportModal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
       <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
@@ -198,21 +200,21 @@
       <div class="p-6 space-y-4">
         <div>
           <label for="exportMonthInput" class="block text-sm font-semibold text-slate-700 mb-1.5">เลือกเดือนที่ต้องการสรุป</label>
-          <input id="exportMonthInput" type="month" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          <input id="exportMonthInput" type="month" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" />
         </div>
 
         <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2 text-sm">
           <div class="font-semibold text-slate-700">สรุปข้อมูลเดือนที่เลือก:</div>
           <div class="grid grid-cols-3 gap-2 pt-1 text-center">
-            <div class="bg-white p-2.5 rounded-lg border border-slate-200">
+            <div class="bg-white p-2.5 rounded-xl border border-slate-200">
               <div class="text-[11px] text-slate-500">รายการขาย (OUT)</div>
               <div id="previewOutCount" class="text-base font-bold text-indigo-600 mt-0.5">0 ครั้ง</div>
             </div>
-            <div class="bg-white p-2.5 rounded-lg border border-slate-200">
+            <div class="bg-white p-2.5 rounded-xl border border-slate-200">
               <div class="text-[11px] text-slate-500">น้ำหนักขายรวม</div>
               <div id="previewOutWeight" class="text-base font-bold text-emerald-600 mt-0.5">0 kg</div>
             </div>
-            <div class="bg-white p-2.5 rounded-lg border border-slate-200">
+            <div class="bg-white p-2.5 rounded-xl border border-slate-200">
               <div class="text-[11px] text-slate-500">ประวัติทั้งหมด</div>
               <div id="previewLogCount" class="text-base font-bold text-slate-800 mt-0.5">0 รายการ</div>
             </div>
@@ -221,8 +223,8 @@
         </div>
 
         <div class="flex items-center justify-end gap-2 pt-2">
-          <button type="button" onclick="closeModal('exportModal')" class="px-4 py-2 text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg cursor-pointer">ปิด</button>
-          <button id="btnDownloadExcel" type="button" class="px-4 py-2 text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-500 rounded-lg shadow cursor-pointer">
+          <button type="button" onclick="closeModal('exportModal')" class="px-4 py-2 text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl cursor-pointer">ปิด</button>
+          <button id="btnDownloadExcel" type="button" class="px-4 py-2 text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-500 rounded-xl shadow cursor-pointer">
             Export Excel (.xlsx)
           </button>
         </div>
@@ -230,7 +232,9 @@
     </div>
   </div>
 
-  <!-- Modal 2: Add Lot -->
+  <!-- =====================================================================
+       MODAL 2: + รับเข้า Lot ใหม่ (แยกช่องถังเริ่มต้นคงเหลือ / สุดท้ายคงเหลือ / ทั้งหมดของล็อต)
+  ====================================================================== -->
   <div id="addLotModal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
       <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between sticky top-0 z-10">
@@ -239,80 +243,88 @@
       </div>
 
       <form id="addLotForm" class="p-6 space-y-4">
+        <!-- Grade & Multi-Lot -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Grade / Product *</label>
-            <input id="lotGrade" type="text" required placeholder="เช่น TTS-SPTHG, TTS-50KMK" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
+            <label for="lotGrade" class="block text-xs font-semibold text-slate-600 mb-1">Grade / Product *</label>
+            <input id="lotGrade" type="text" required placeholder="เช่น TTS-SPTHG, TTS-50KMK" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Lot No. * (คั่นด้วยจุลภาคได้หลาย Lot)</label>
-            <input id="lotNumber" type="text" required placeholder="เช่น 356, 357, 358" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
+            <label for="lotNumber" class="block text-xs font-semibold text-slate-600 mb-1">Lot No. * (คั่นด้วยจุลภาคได้หลาย Lot)</label>
+            <input id="lotNumber" type="text" required placeholder="เช่น 356, 357, 358" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <!-- 4 ช่องแยกชัดเจน: ถังเริ่มต้นคงเหลือ / ถังสุดท้ายคงเหลือ / จำนวนถังทั้งหมดของล็อต / น้ำหนักมาตรฐาน -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">เลขถังเริ่มต้น *</label>
-            <input id="drumStart" type="number" min="1" required value="1" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
+            <label for="drumStart" class="block text-xs font-semibold text-slate-600 mb-1">ถังเริ่มต้นคงเหลือ *</label>
+            <input id="drumStart" type="number" min="1" required value="1" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">เลขถังสิ้นสุด *</label>
-            <input id="drumEnd" type="number" min="1" required value="15" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
+            <label for="drumEnd" class="block text-xs font-semibold text-slate-600 mb-1">ถังสุดท้ายคงเหลือ *</label>
+            <input id="drumEnd" type="number" min="1" required value="15" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">น้ำหนักมาตรฐาน/ถัง (kg) *</label>
-            <input id="stdWeight" type="number" step="0.01" min="0.01" required value="20" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
+            <label for="lotTotalDrums" class="block text-xs font-semibold text-slate-600 mb-1">จำนวนถังทั้งหมดของล็อต *</label>
+            <input id="lotTotalDrums" type="number" min="1" required value="15" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label for="stdWeight" class="block text-xs font-semibold text-slate-600 mb-1">น้ำหนักมาตรฐาน/ถัง (kg) *</label>
+            <input id="stdWeight" type="number" step="0.01" min="0.01" required value="20" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
         </div>
 
-        <!-- Multiple Odd Drums Section -->
+        <!-- ส่วนระบุถังเศษหลายใบต่อล็อต -->
         <div class="border border-amber-200 bg-amber-50/60 rounded-xl p-4 space-y-3">
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <div>
               <div class="text-sm font-semibold text-amber-900">ถังเศษในล็อตนี้ (เพิ่มได้มากกว่า 1 ถัง)</div>
               <div class="text-xs text-amber-700">หากมีถังเศษหลายใบ ให้ระบุเลขถังและน้ำหนักจริงของแต่ละใบ</div>
             </div>
-            <button id="btnAddOddRow" type="button" class="px-3 py-1.5 text-xs font-semibold bg-amber-500 hover:bg-amber-600 text-white rounded-lg shadow-sm cursor-pointer">
+            <button id="btnAddOddRow" type="button" class="px-3 py-1.5 text-xs font-semibold bg-amber-500 hover:bg-amber-600 text-white rounded-xl shadow-sm cursor-pointer">
               + เพิ่มถังเศษ
             </button>
           </div>
           <div id="oddDrumsContainer" class="space-y-2"></div>
         </div>
 
-        <!-- Live Lot Drum & Weight Summary Preview -->
+        <!-- แถบพรีวิวสรุปอัตโนมัติก่อนบันทึก -->
         <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-3.5 grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-          <div class="bg-white rounded-lg p-2 border border-indigo-100">
+          <div class="bg-white rounded-xl p-2.5 border border-indigo-100">
             <div class="text-[11px] text-slate-500">จำนวน Lot ที่สร้าง</div>
             <div id="previewLotCount" class="text-sm font-bold text-slate-800 mt-0.5">1 Lot</div>
           </div>
-          <div class="bg-white rounded-lg p-2 border border-indigo-100">
-            <div class="text-[11px] text-slate-500">ถัง/Lot (มาตรฐาน+เศษ)</div>
-            <div id="previewDrumBreakdown" class="text-sm font-bold text-emerald-700 mt-0.5">15 ถัง (15+0)</div>
+          <div class="bg-white rounded-xl p-2.5 border border-indigo-100">
+            <div class="text-[11px] text-slate-500">ถังคงเหลือ / Lot</div>
+            <div id="previewDrumBreakdown" class="text-sm font-bold text-emerald-700 mt-0.5">15 (15+0) จากทั้งหมด 15 ถัง</div>
           </div>
-          <div class="bg-white rounded-lg p-2 border border-indigo-100">
+          <div class="bg-white rounded-xl p-2.5 border border-indigo-100">
             <div class="text-[11px] text-slate-500">น้ำหนักรวม / Lot</div>
             <div id="previewSingleLotWeight" class="text-sm font-bold text-indigo-700 mt-0.5">300 kg</div>
           </div>
-          <div class="bg-white rounded-lg p-2 border border-indigo-100">
+          <div class="bg-white rounded-xl p-2.5 border border-indigo-100">
             <div class="text-[11px] text-slate-500">น้ำหนักรวมทั้งหมด</div>
             <div id="previewGrandWeight" class="text-sm font-bold text-indigo-900 mt-0.5">300 kg</div>
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">หมายเหตุ</label>
-          <input id="lotNote" type="text" placeholder="เช่น ตรวจสภาพถังครบถ้วน / ใบรับเข้า..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
+          <label for="lotNote" class="block text-xs font-semibold text-slate-600 mb-1">หมายเหตุ</label>
+          <input id="lotNote" type="text" placeholder="เช่น ยกยอดคงเหลือ / ตรวจสภาพถังครบถ้วน..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         </div>
 
         <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
-          <button type="button" onclick="closeModal('addLotModal')" class="px-4 py-2 text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg cursor-pointer">ยกเลิก</button>
-          <button type="submit" class="px-5 py-2 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 rounded-lg shadow cursor-pointer">บันทึก Lot</button>
+          <button type="button" onclick="closeModal('addLotModal')" class="px-4 py-2 text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl cursor-pointer">ยกเลิก</button>
+          <button type="submit" class="px-5 py-2 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 rounded-xl shadow cursor-pointer">บันทึก Lot</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Modal 3: Drums Detail, Click-to-Select Outbound & Edit Weight -->
+  <!-- =====================================================================
+       MODAL 3: รายละเอียดรายถัง / คลิกเลือกตัดสต๊อก / แก้น้ำหนักรายถัง
+  ====================================================================== -->
   <div id="drumsModal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
       <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between sticky top-0 z-10">
@@ -324,7 +336,7 @@
       </div>
 
       <div class="p-6 space-y-5">
-        <!-- Outbound Picking Form -->
+        <!-- ฟอร์มตัดสต๊อก / แพ็คขาย -->
         <form id="outboundForm" class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="text-sm font-bold text-slate-800">ตัดสต๊อก / แพ็คขาย (คลิกเลือกที่การ์ดถังด้านล่าง หรือพิมพ์เลขถังได้เลย)</div>
@@ -336,22 +348,22 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">เลขถังที่ตัด (เช่น 1, 2, 3)</label>
-              <input id="outDrumNos" type="text" required placeholder="คลิกถังหรือพิมพ์ เช่น 1, 2" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white" />
+              <label for="outDrumNos" class="block text-xs font-semibold text-slate-600 mb-1">เลขถังที่ตัด (เช่น 1, 2, 3 หรือ 1-3)</label>
+              <input id="outDrumNos" type="text" required placeholder="คลิกถังหรือพิมพ์ เช่น 1, 2" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">เลขที่ SO / PO / ใบสั่งขาย</label>
-              <input id="outRefNo" type="text" placeholder="เช่น SO-2026-001" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white" />
+              <label for="outRefNo" class="block text-xs font-semibold text-slate-600 mb-1">เลขที่ SO / PO / ใบสั่งขาย</label>
+              <input id="outRefNo" type="text" placeholder="เช่น SO-2026-001" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
             </div>
             <div class="flex items-end">
-              <button type="submit" class="w-full px-4 py-2 text-sm font-semibold text-white bg-rose-600 hover:bg-rose-500 rounded-lg shadow cursor-pointer">
+              <button type="submit" class="w-full px-4 py-2 text-sm font-semibold text-white bg-rose-600 hover:bg-rose-500 rounded-xl shadow cursor-pointer">
                 ยืนยันตัดสต๊อก
               </button>
             </div>
           </div>
         </form>
 
-        <!-- Drums Grid -->
+        <!-- กริดการ์ดถังทั้งหมดใน Lot -->
         <div>
           <div class="text-sm font-bold text-slate-800 mb-2.5">รายการถังทั้งหมดใน Lot (คลิกที่การ์ดถังเพื่อเลือกตัดสต๊อก หรือกด "แก้น้ำหนัก")</div>
           <div id="drumsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5"></div>
@@ -360,7 +372,9 @@
     </div>
   </div>
 
-  <!-- Modal 4: Edit Individual Drum Weight -->
+  <!-- =====================================================================
+       MODAL 4: แก้น้ำหนักรายถัง
+  ====================================================================== -->
   <div id="editWeightModal" class="fixed inset-0 z-[60] hidden modal-backdrop flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-sm w-full shadow-2xl border border-slate-200 overflow-hidden">
       <div class="px-5 py-3.5 bg-slate-900 text-white flex items-center justify-between">
@@ -371,17 +385,19 @@
         <p id="editWeightDesc" class="text-xs text-slate-600"></p>
         <div>
           <label for="newDrumWeightInput" class="block text-xs font-semibold text-slate-700 mb-1">น้ำหนักใหม่ (kg) *</label>
-          <input id="newDrumWeightInput" type="number" step="0.01" min="0.01" required class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          <input id="newDrumWeightInput" type="number" step="0.01" min="0.01" required class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500" />
         </div>
         <div class="flex items-center justify-end gap-2">
-          <button type="button" onclick="closeModal('editWeightModal')" class="px-3.5 py-1.5 text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg cursor-pointer">ยกเลิก</button>
-          <button type="submit" class="px-4 py-1.5 text-xs font-semibold text-white bg-amber-600 hover:bg-amber-500 rounded-lg shadow cursor-pointer">บันทึกน้ำหนัก</button>
+          <button type="button" onclick="closeModal('editWeightModal')" class="px-3.5 py-1.5 text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl cursor-pointer">ยกเลิก</button>
+          <button type="submit" class="px-4 py-1.5 text-xs font-semibold text-white bg-amber-600 hover:bg-amber-500 rounded-xl shadow cursor-pointer">บันทึกน้ำหนัก</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Firebase Realtime Database & Application Logic -->
+  <!-- =====================================================================
+       JAVASCRIPT: FIREBASE REALTIME DB + LOGIC ทั้งหมด
+  ====================================================================== -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getDatabase, ref, onValue, set } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
@@ -397,6 +413,7 @@
       measurementId: "G-DTJ4P6ZSGS"
     };
 
+    // ตัวแปรสถานะหลักของแอปพลิเคชัน
     let state = {
       lots: [],
       history: []
@@ -404,26 +421,33 @@
     let currentModalLotId = null;
     let selectedDrumNos = new Set();
     let editingTarget = null;
+    let totalDrumsManuallyEdited = false;
     let db = null;
-    let toastTimer = null;
 
-    function showToast(msg) {
+    // ฟังก์ชันแสดง Toast แจ้งเตือนแทน alert()
+    function showToast(message, variant = "info") {
       try {
         const area = document.getElementById("toastArea");
         if (!area) return;
+        const colorMap = {
+          success: "bg-emerald-900 text-emerald-100 border-emerald-500",
+          error: "bg-rose-950 text-rose-100 border-rose-500",
+          info: "bg-slate-900 text-slate-100 border-indigo-400"
+        };
         const toast = document.createElement("div");
-        toast.className = "pointer-events-auto bg-slate-900 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-lg border border-slate-700";
-        toast.textContent = msg;
+        toast.className = `pointer-events-auto border-l-4 px-4 py-3 rounded-xl shadow-lg text-xs font-medium transition-opacity duration-300 ${colorMap[variant] || colorMap.info}`;
+        toast.textContent = message;
         area.appendChild(toast);
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          toast.remove();
-        }, 2800);
+        setTimeout(() => {
+          toast.style.opacity = "0";
+          setTimeout(() => toast.remove(), 300);
+        }, 3200);
       } catch (e) {
         console.error("Toast error:", e);
       }
     }
 
+    // อัปเดตป้ายสถานะการเชื่อมต่อ Firebase
     function setSyncStatus(type, text) {
       const badge = document.getElementById("syncBadge");
       if (!badge) return;
@@ -439,6 +463,7 @@
       }
     }
 
+    // บันทึกข้อมูลขึ้น Firebase Realtime Database
     function saveStateToCloud() {
       if (!db) {
         renderAll();
@@ -456,10 +481,11 @@
         .catch((err) => {
           console.error("Save error:", err);
           setSyncStatus("error", "บันทึกไม่สำเร็จ");
-          showToast("บันทึกข้อมูลขึ้นคลาวด์ไม่สำเร็จ");
+          showToast("บันทึกข้อมูลขึ้นคลาวด์ไม่สำเร็จ กรุณาลองใหม่", "error");
         });
     }
 
+    // เริ่มต้นเชื่อมต่อ Firebase และฟังการเปลี่ยนแปลงเรียลไทม์
     try {
       const app = initializeApp(firebaseConfig);
       db = getDatabase(app);
@@ -477,12 +503,14 @@
       }, (err) => {
         console.error("Read error:", err);
         setSyncStatus("error", "อ่านข้อมูลไม่ได้");
+        showToast("ไม่สามารถอ่านข้อมูลจากฐานข้อมูลได้", "error");
       });
     } catch (err) {
       console.error("Firebase init error:", err);
       setSyncStatus("error", "เชื่อมต่อฐานข้อมูลไม่สำเร็จ");
     }
 
+    // จัดรูปแบบช่วงเลขถัง เช่น [11,12,13,14,15] -> "11-15"
     function formatRanges(drumNumbers) {
       if (!drumNumbers || drumNumbers.length === 0) return "-";
       const nums = [...drumNumbers].map(Number).filter((n) => !isNaN(n)).sort((a, b) => a - b);
@@ -503,6 +531,7 @@
       return ranges.join(", ");
     }
 
+    // แปลงข้อความเลขถัง เช่น "1, 2, 5-7" เป็นอาร์เรย์ตัวเลข
     function parseDrumInput(rawStr) {
       const parts = String(rawStr || "").split(",");
       const result = new Set();
@@ -539,6 +568,7 @@
       if (el) el.classList.add("hidden");
     };
 
+    // อัปเดตการ์ดตัวเลขสรุปด้านบน
     function renderStats() {
       let activeLots = 0;
       let remDrums = 0;
@@ -572,6 +602,7 @@
       document.getElementById("statOddWeight").textContent = `น้ำหนักรวม ${oddWeight.toLocaleString("th-TH", { maximumFractionDigits: 2 })} kg`;
     }
 
+    // อัปเดต Dropdown กรองตามเกรด
     function renderGradeFilter() {
       const select = document.getElementById("gradeFilter");
       const current = select.value;
@@ -583,6 +614,7 @@
       }
     }
 
+    // แสดงผลตารางสต๊อกคงเหลือ
     function renderInventoryTable() {
       const tbody = document.getElementById("inventoryTableBody");
       const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
@@ -609,9 +641,11 @@
 
       tbody.innerHTML = filtered.map((lot) => {
         const allDrums = lot.drums || [];
+        const totalLotCount = Number(lot.totalDrums) || allDrums.length;
         const remDrums = allDrums.filter((d) => d && d.status === "IN_STOCK");
         const remWeight = remDrums.reduce((sum, d) => sum + (Number(d.weight) || 0), 0);
         const oddList = remDrums.filter((d) => d.isOdd);
+        const remRangeText = remDrums.length > 0 ? `${formatRanges(remDrums.map((d) => d.no))} / ${totalLotCount}` : `0 / ${totalLotCount}`;
         const oddText = oddList.length > 0
           ? `<span class="inline-block px-2 py-0.5 text-xs font-medium rounded bg-amber-100 text-amber-800">ถังเศษ ${oddList.length} ใบ (${oddList.map((o) => `#${o.no}:${o.weight}kg`).join(", ")})</span>`
           : `<span class="text-slate-400 text-xs">${lot.note || "-"}</span>`;
@@ -620,12 +654,12 @@
           <tr class="hover:bg-slate-50">
             <td class="py-3 px-4 font-semibold text-slate-900">${lot.grade}</td>
             <td class="py-3 px-4 font-mono text-xs text-slate-700">${lot.lotNo}</td>
-            <td class="py-3 px-4 text-xs text-slate-700">${formatRanges(remDrums.map((d) => d.no))}</td>
-            <td class="py-3 px-4 font-semibold">${remDrums.length} / ${allDrums.length} ถัง</td>
+            <td class="py-3 px-4 text-xs font-semibold text-slate-700">${remRangeText}</td>
+            <td class="py-3 px-4 font-semibold">${remDrums.length} / ${totalLotCount} ถัง</td>
             <td class="py-3 px-4 font-semibold text-indigo-600">${remWeight.toLocaleString("th-TH", { maximumFractionDigits: 2 })} kg</td>
             <td class="py-3 px-4">${oddText}</td>
             <td class="py-3 px-4 text-right whitespace-nowrap">
-              <button type="button" onclick="openDrumsModal('${lot.id}')" class="px-3 py-1.5 text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-lg cursor-pointer">
+              <button type="button" onclick="openDrumsModal('${lot.id}')" class="px-3 py-1.5 text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-xl cursor-pointer">
                 รายถัง / ตัดสต๊อก
               </button>
             </td>
@@ -634,6 +668,7 @@
       }).join("");
     }
 
+    // แสดงผลตารางประวัติเคลื่อนไหว
     function renderHistoryTable() {
       const tbody = document.getElementById("historyTableBody");
       if (!state.history || state.history.length === 0) {
@@ -664,6 +699,7 @@
       }).join("");
     }
 
+    // ซิงก์สรุปจำนวนถังและน้ำหนักที่คลิกเลือกกับช่องกรอก #outDrumNos
     function syncSelectedSummary(lot) {
       const summaryEl = document.getElementById("selectedDrumsSummary");
       const inputEl = document.getElementById("outDrumNos");
@@ -682,6 +718,7 @@
       }
     }
 
+    // วาดการ์ดถังทั้งหมดใน Modal รายถัง
     function renderDrumsGrid(lot) {
       const grid = document.getElementById("drumsGrid");
       if (!lot || !grid) return;
@@ -715,7 +752,7 @@
             </div>
             <div class="text-xs mt-1 font-medium">${Number(d.weight || 0)} kg</div>
             ${!isSold ? `
-              <button type="button" onclick="event.stopPropagation(); openEditWeightModal('${lot.id}', ${Number(d.no)})" class="mt-2 w-full text-[11px] py-1 bg-white hover:bg-amber-100 border border-slate-300 rounded-md font-semibold text-slate-700 cursor-pointer">
+              <button type="button" onclick="event.stopPropagation(); openEditWeightModal('${lot.id}', ${Number(d.no)})" class="mt-2 w-full text-[11px] py-1 bg-white hover:bg-amber-100 border border-slate-300 rounded-lg font-semibold text-slate-700 cursor-pointer">
                 แก้น้ำหนัก
               </button>
             ` : ""}
@@ -726,6 +763,7 @@
       syncSelectedSummary(lot);
     }
 
+    // สลับเลือก/ยกเลิกการเลือกถังจากการคลิกการ์ด
     window.toggleDrumSelection = function (drumNo) {
       const lot = state.lots.find((l) => l && l.id === currentModalLotId);
       if (!lot) return;
@@ -747,6 +785,7 @@
       if (lot) renderDrumsGrid(lot);
     });
 
+    // ซิงก์จากการพิมพ์เลขถังในช่อง #outDrumNos ไปไฮไลต์การ์ดถัง
     document.getElementById("outDrumNos").addEventListener("input", (e) => {
       const lot = state.lots.find((l) => l && l.id === currentModalLotId);
       if (!lot) return;
@@ -760,6 +799,7 @@
       renderDrumsGrid(lot);
     });
 
+    // เปิดหน้าต่างรายละเอียดรายถัง
     window.openDrumsModal = function (lotId) {
       const lot = state.lots.find((l) => l && l.id === lotId);
       if (!lot) return;
@@ -767,9 +807,11 @@
       selectedDrumNos = new Set();
 
       document.getElementById("drumsModalTitle").textContent = `${lot.grade} — Lot: ${lot.lotNo}`;
-      const rem = (lot.drums || []).filter((d) => d && d.status === "IN_STOCK");
+      const allDrums = lot.drums || [];
+      const totalLotCount = Number(lot.totalDrums) || allDrums.length;
+      const rem = allDrums.filter((d) => d && d.status === "IN_STOCK");
       const remKg = rem.reduce((s, d) => s + (Number(d.weight) || 0), 0);
-      document.getElementById("drumsModalSubtitle").textContent = `คงเหลือ ${rem.length} / ${(lot.drums || []).length} ถัง | น้ำหนักรวม ${remKg.toLocaleString("th-TH", { maximumFractionDigits: 2 })} kg`;
+      document.getElementById("drumsModalSubtitle").textContent = `คงเหลือ ${rem.length} / ${totalLotCount} ถัง | น้ำหนักรวม ${remKg.toLocaleString("th-TH", { maximumFractionDigits: 2 })} kg`;
       document.getElementById("outDrumNos").value = "";
       document.getElementById("outRefNo").value = "";
 
@@ -777,6 +819,7 @@
       openModal("drumsModal");
     };
 
+    // เปิดหน้าต่างแก้น้ำหนักรายถัง
     window.openEditWeightModal = function (lotId, drumNo) {
       const lot = state.lots.find((l) => l && l.id === lotId);
       if (!lot) return;
@@ -790,6 +833,7 @@
       openModal("editWeightModal");
     };
 
+    // บันทึกน้ำหนักใหม่ของถัง
     document.getElementById("editWeightForm").addEventListener("submit", function (e) {
       e.preventDefault();
       if (!editingTarget) return;
@@ -801,7 +845,7 @@
 
       const newWeight = parseFloat(document.getElementById("newDrumWeightInput").value);
       if (isNaN(newWeight) || newWeight <= 0) {
-        showToast("กรุณากรอกน้ำหนักเป็นตัวเลขที่มากกว่า 0");
+        showToast("กรุณากรอกน้ำหนักเป็นตัวเลขที่มากกว่า 0", "error");
         return;
       }
 
@@ -826,11 +870,12 @@
       closeModal("editWeightModal");
       editingTarget = null;
       saveStateToCloud().then(() => {
-        showToast(`อัปเดตน้ำหนักถัง #${drum.no} เป็น ${newWeight} kg แล้ว`);
+        showToast(`อัปเดตน้ำหนักถัง #${drum.no} เป็น ${newWeight} kg แล้ว`, "success");
         openDrumsModal(lotId);
       });
     });
 
+    // ยืนยันตัดสต๊อกรายถัง
     document.getElementById("outboundForm").addEventListener("submit", function (e) {
       e.preventDefault();
       if (!currentModalLotId) return;
@@ -842,7 +887,7 @@
       const targetNos = parseDrumInput(rawNos);
 
       if (targetNos.length === 0) {
-        showToast("กรุณาคลิกเลือกถังหรือระบุเลขถังที่ต้องการตัดสต๊อก");
+        showToast("กรุณาคลิกเลือกถังหรือระบุเลขถังที่ต้องการตัดสต๊อก", "error");
         return;
       }
 
@@ -852,7 +897,7 @@
       for (const n of targetNos) {
         const d = (lot.drums || []).find((item) => Number(item.no) === n);
         if (!d || d.status !== "IN_STOCK") {
-          showToast(`ถัง #${n} ไม่มีอยู่ในสต๊อกหรือถูกตัดไปแล้ว`);
+          showToast(`ถัง #${n} ไม่มีอยู่ในสต๊อกหรือถูกตัดไปแล้ว`, "error");
           return;
         }
         soldWeight += Number(d.weight) || 0;
@@ -879,11 +924,12 @@
 
       selectedDrumNos.clear();
       saveStateToCloud().then(() => {
-        showToast(`ตัดสต๊อกสำเร็จ ${actuallySold.length} ถัง (${soldWeight} kg)`);
+        showToast(`ตัดสต๊อกสำเร็จ ${actuallySold.length} ถัง (${soldWeight.toLocaleString("th-TH", { maximumFractionDigits: 2 })} kg)`, "success");
         openDrumsModal(lot.id);
       });
     });
 
+    // คำนวณและอัปเดตพรีวิวสรุปก่อนบันทึก Lot ใหม่
     function updateAddLotPreview() {
       const lotList = (document.getElementById("lotNumber").value || "")
         .split(",")
@@ -893,6 +939,14 @@
 
       const startNo = parseInt(document.getElementById("drumStart").value, 10);
       const endNo = parseInt(document.getElementById("drumEnd").value, 10);
+      const totalInputEl = document.getElementById("lotTotalDrums");
+
+      if (!totalDrumsManuallyEdited && !isNaN(endNo) && endNo >= 1) {
+        totalInputEl.value = endNo;
+      }
+
+      const rawTotal = parseInt(totalInputEl.value, 10) || 0;
+      const totalLotDrums = Math.max(rawTotal, !isNaN(endNo) ? endNo : 0);
       const stdWeight = parseFloat(document.getElementById("stdWeight").value) || 0;
 
       const oddMap = new Map();
@@ -904,13 +958,13 @@
         }
       });
 
-      let totalDrumsPerLot = 0;
+      let remDrumsPerLot = 0;
       let oddCountPerLot = 0;
       let singleLotWeight = 0;
 
       if (!isNaN(startNo) && !isNaN(endNo) && endNo >= startNo) {
         for (let n = startNo; n <= endNo; n++) {
-          totalDrumsPerLot += 1;
+          remDrumsPerLot += 1;
           if (oddMap.has(n)) {
             oddCountPerLot += 1;
             singleLotWeight += oddMap.get(n);
@@ -920,23 +974,24 @@
         }
       }
 
-      const stdCountPerLot = Math.max(totalDrumsPerLot - oddCountPerLot, 0);
+      const stdCountPerLot = Math.max(remDrumsPerLot - oddCountPerLot, 0);
       const grandWeight = singleLotWeight * lotCount;
 
       document.getElementById("previewLotCount").textContent = `${lotCount} Lot`;
-      document.getElementById("previewDrumBreakdown").textContent = `${totalDrumsPerLot} ถัง (${stdCountPerLot}+${oddCountPerLot})`;
+      document.getElementById("previewDrumBreakdown").textContent = `${remDrumsPerLot} (${stdCountPerLot}+${oddCountPerLot}) จากทั้งหมด ${totalLotDrums} ถัง`;
       document.getElementById("previewSingleLotWeight").textContent = `${singleLotWeight.toLocaleString("th-TH", { maximumFractionDigits: 2 })} kg`;
       document.getElementById("previewGrandWeight").textContent = `${grandWeight.toLocaleString("th-TH", { maximumFractionDigits: 2 })} kg`;
     }
 
+    // เพิ่มแถวกรอกถังเศษ
     function addOddDrumRow(noVal = "", weightVal = "") {
       const container = document.getElementById("oddDrumsContainer");
       const row = document.createElement("div");
       row.className = "flex items-center gap-2 odd-row";
       row.innerHTML = `
-        <input type="number" min="1" placeholder="เลขถังเศษ" value="${noVal}" class="odd-no w-28 px-3 py-1.5 text-sm border border-amber-300 rounded-lg bg-white" />
-        <input type="number" step="0.01" min="0.01" placeholder="น้ำหนัก (kg)" value="${weightVal}" class="odd-weight flex-1 px-3 py-1.5 text-sm border border-amber-300 rounded-lg bg-white" />
-        <button type="button" class="btn-remove-odd px-2.5 py-1.5 text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 rounded-lg cursor-pointer">ลบ</button>
+        <input type="number" min="1" placeholder="เลขถังเศษ" value="${noVal}" class="odd-no w-28 px-3 py-1.5 text-sm border border-amber-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
+        <input type="number" step="0.01" min="0.01" placeholder="น้ำหนัก (kg)" value="${weightVal}" class="odd-weight flex-1 px-3 py-1.5 text-sm border border-amber-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
+        <button type="button" class="btn-remove-odd px-2.5 py-1.5 text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 rounded-xl cursor-pointer">ลบ</button>
       `;
       row.querySelectorAll("input").forEach((inp) => inp.addEventListener("input", updateAddLotPreview));
       row.querySelector(".btn-remove-odd").addEventListener("click", () => {
@@ -949,14 +1004,21 @@
 
     document.getElementById("btnAddOddRow").addEventListener("click", () => addOddDrumRow());
 
+    document.getElementById("lotTotalDrums").addEventListener("input", () => {
+      totalDrumsManuallyEdited = true;
+      updateAddLotPreview();
+    });
+
     ["lotNumber", "drumStart", "drumEnd", "stdWeight"].forEach((id) => {
       document.getElementById(id).addEventListener("input", updateAddLotPreview);
     });
 
     document.getElementById("btnOpenAddLot").addEventListener("click", () => {
       document.getElementById("addLotForm").reset();
+      totalDrumsManuallyEdited = false;
       document.getElementById("drumStart").value = 1;
       document.getElementById("drumEnd").value = 15;
+      document.getElementById("lotTotalDrums").value = 15;
       document.getElementById("stdWeight").value = 20;
       document.getElementById("oddDrumsContainer").innerHTML = "";
       addOddDrumRow();
@@ -964,6 +1026,7 @@
       openModal("addLotModal");
     });
 
+    // บันทึก Lot ใหม่ (รองรับยกยอดล็อตเก่าเช่น 11-15/15 หรือ 1-4/15)
     document.getElementById("addLotForm").addEventListener("submit", function (e) {
       e.preventDefault();
       const grade = document.getElementById("lotGrade").value.trim();
@@ -973,11 +1036,13 @@
         .filter(Boolean);
       const startNo = parseInt(document.getElementById("drumStart").value, 10);
       const endNo = parseInt(document.getElementById("drumEnd").value, 10);
+      const rawTotalDrums = parseInt(document.getElementById("lotTotalDrums").value, 10);
+      const totalLotDrums = (!isNaN(rawTotalDrums) && rawTotalDrums >= endNo) ? rawTotalDrums : endNo;
       const stdWeight = parseFloat(document.getElementById("stdWeight").value);
       const note = document.getElementById("lotNote").value.trim();
 
       if (!grade || lotNumbers.length === 0 || isNaN(startNo) || isNaN(endNo) || endNo < startNo || isNaN(stdWeight) || stdWeight <= 0) {
-        showToast("กรุณากรอก Grade, Lot No. และช่วงเลขถังให้ถูกต้อง");
+        showToast("กรุณากรอกข้อมูล Grade, Lot No. และช่วงเลขถังให้ถูกต้อง", "error");
         return;
       }
 
@@ -996,21 +1061,32 @@
 
       lotNumbers.forEach((lotNo, idx) => {
         const drums = [];
-        for (let n = startNo; n <= endNo; n++) {
-          if (oddMap.has(n)) {
-            drums.push({ no: n, weight: oddMap.get(n), isOdd: true, status: "IN_STOCK" });
+        for (let n = 1; n <= totalLotDrums; n++) {
+          const isInStock = n >= startNo && n <= endNo;
+          if (isInStock) {
+            if (oddMap.has(n)) {
+              drums.push({ no: n, weight: oddMap.get(n), isOdd: true, status: "IN_STOCK" });
+            } else {
+              drums.push({ no: n, weight: stdWeight, isOdd: false, status: "IN_STOCK" });
+            }
           } else {
-            drums.push({ no: n, weight: stdWeight, isOdd: false, status: "IN_STOCK" });
+            drums.push({ no: n, weight: stdWeight, isOdd: false, status: "SOLD", preSold: true });
           }
         }
 
-        const totalWeight = drums.reduce((s, d) => s + (Number(d.weight) || 0), 0);
+        const inStockDrums = drums.filter((d) => d.status === "IN_STOCK");
+        const totalWeight = inStockDrums.reduce((s, d) => s + (Number(d.weight) || 0), 0);
+        const rangeStr = formatRanges(inStockDrums.map((d) => d.no));
+        const defaultNote = inStockDrums.length < totalLotDrums
+          ? `ยกยอดคงเหลือ ${rangeStr}/${totalLotDrums} ถัง`
+          : "รับเข้า Lot ใหม่";
 
         state.lots.push({
           id: `lot_${baseTs}_${idx}`,
           grade,
           lotNo,
-          note,
+          totalDrums: totalLotDrums,
+          note: note || (inStockDrums.length < totalLotDrums ? `ยกยอด ${rangeStr}/${totalLotDrums}` : ""),
           createdAt: baseTs + idx,
           drums
         });
@@ -1022,19 +1098,20 @@
           dateText: now.toLocaleString("th-TH"),
           grade,
           lotNo,
-          drumsText: formatRanges(drums.map((d) => d.no)),
-          drumCount: drums.length,
+          drumsText: `${rangeStr} / ${totalLotDrums}`,
+          drumCount: inStockDrums.length,
           weight: totalWeight,
-          refNote: note || "รับเข้า Lot ใหม่"
+          refNote: note || defaultNote
         });
       });
 
       saveStateToCloud().then(() => {
         closeModal("addLotModal");
-        showToast(`รับเข้าสำเร็จ ${lotNumbers.length} Lot`);
+        showToast(`รับเข้าสำเร็จ ${lotNumbers.length} Lot`, "success");
       });
     });
 
+    // อัปเดตพรีวิวสรุปในหน้าต่าง Export Report
     function updateExportPreview() {
       const monthVal = document.getElementById("exportMonthInput").value || getCurrentMonthStr();
       const monthLogs = (state.history || []).filter((h) => h && h.monthKey === monthVal);
@@ -1055,9 +1132,10 @@
 
     document.getElementById("exportMonthInput").addEventListener("change", updateExportPreview);
 
+    // ดาวน์โหลดไฟล์ Excel (.xlsx) 3 ชีต
     document.getElementById("btnDownloadExcel").addEventListener("click", () => {
       if (typeof XLSX === "undefined") {
-        showToast("ไม่พบไลบรารี Excel กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ต");
+        showToast("ไม่พบไลบรารี Excel กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ต", "error");
         return;
       }
 
@@ -1069,7 +1147,9 @@
 
       state.lots.forEach((lot) => {
         if (!lot) return;
-        const rem = (lot.drums || []).filter((d) => d && d.status === "IN_STOCK");
+        const allDrums = lot.drums || [];
+        const totalLotCount = Number(lot.totalDrums) || allDrums.length;
+        const rem = allDrums.filter((d) => d && d.status === "IN_STOCK");
         if (rem.length === 0) return;
         const kg = rem.reduce((s, d) => s + (Number(d.weight) || 0), 0);
         const odd = rem.filter((d) => d.isOdd);
@@ -1079,8 +1159,9 @@
         stockRows.push({
           "เกรด (Grade)": lot.grade,
           "เลข Lot": lot.lotNo,
-          "เลขถังคงเหลือ": formatRanges(rem.map((d) => d.no)),
+          "เลขถังคงเหลือ": `${formatRanges(rem.map((d) => d.no))} / ${totalLotCount}`,
           "จำนวนถังคงเหลือ": rem.length,
+          "จำนวนถังทั้งหมดของล็อต": totalLotCount,
           "น้ำหนักคงเหลือ (kg)": kg,
           "ถังเศษคงเหลือ": odd.length > 0 ? odd.map((o) => `#${o.no} (${o.weight}kg)`).join(", ") : "-"
         });
@@ -1091,6 +1172,7 @@
         "เลข Lot": "",
         "เลขถังคงเหลือ": "",
         "จำนวนถังคงเหลือ": totalRemDrums,
+        "จำนวนถังทั้งหมดของล็อต": "",
         "น้ำหนักคงเหลือ (kg)": totalRemKg,
         "ถังเศษคงเหลือ": ""
       });
@@ -1125,9 +1207,10 @@
       XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(logRows.length ? logRows : [{ "หมายเหตุ": `ไม่มีประวัติเคลื่อนไหวในเดือน ${monthVal}` }]), "ประวัติเคลื่อนไหวรายเดือน");
 
       XLSX.writeFile(wb, `WH_Stock_Report_${monthVal}.xlsx`);
-      showToast(`ดาวน์โหลดรายงานเดือน ${monthVal} แล้ว`);
+      showToast(`ดาวน์โหลดรายงานเดือน ${monthVal} แล้ว`, "success");
     });
 
+    // สลับแท็บ Inventory / History
     const tabInventory = document.getElementById("tabInventory");
     const tabHistory = document.getElementById("tabHistory");
     const viewInventory = document.getElementById("viewInventory");
